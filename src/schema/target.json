@@ -430,7 +430,7 @@
         },
         "outputs": {
             "type": "array",
-            "description": "Physical output pins and their supported capabilities",
+            "description": "Physical output pins and their supported capabilities; dshot only on the first 8",
             "items": {
                 "type": "object",
                 "additionalProperties": false,
@@ -452,7 +452,7 @@
                 "required": ["pin", "caps"]
             },
             "minItems": 1,
-            "maxItems": 8
+            "maxItems": 16
         },
         "timers": {
             "type": "array",

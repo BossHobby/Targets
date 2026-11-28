@@ -249,6 +249,14 @@ export function findDmaAssignments(target: target_t): target_t {
         }
     }
     
+    // A PWM-only output whose pin reaches a single timer needs that timer free of DShot
+    const pwmOnlyTimerIndices = (target.outputs || [])
+        .filter(o => !o.caps.includes("dshot") && gpio[o.pin])
+        .map(o => gpio[o.pin].filter((g: any) => g.tag.type === 'timer' && /^ch\d$/.test(g.tag.func)).map((g: any) => g.tag.index))
+        .filter(indices => new Set(indices).size === 1)
+        .map(indices => indices[0]);
+    orderedMotorTimers.sort((a, b) => Number(pwmOnlyTimerIndices.includes(a.index)) - Number(pwmOnlyTimerIndices.includes(b.index)));
+
     // Try each available motor timer
     for (const motorTimer of orderedMotorTimers) {
         let canAssignAll = true;

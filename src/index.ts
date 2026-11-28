@@ -48,6 +48,11 @@ for await (const f of walk("targets")) {
     }
   }
 
+  // Firmware serves DShot on the first eight output slots only.
+  if ((target.outputs || []).slice(8).some((output: any) => output.caps.includes("dshot"))) {
+    throw new Error(`dshot output beyond slot 8 on target ${target.name}`);
+  }
+
   if (!target.manufacturer) {
     throw new Error(`manufacturer missing from target ${target.name}`);
   }
