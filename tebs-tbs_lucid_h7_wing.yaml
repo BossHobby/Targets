@@ -131,21 +131,36 @@ outputs:
     caps:
       - dshot
       - pwm
+  - pin: PD14
+    caps:
+      - pwm
+  - pin: PD15
+    caps:
+      - pwm
+  - pin: PE5
+    caps:
+      - pwm
+  - pin: PE6
+    caps:
+      - pwm
+  - pin: PA8
+    caps:
+      - pwm
 baro:
   port: 2
 dma:
   DSHOT_CH1:
     dma: DMA1_STREAM0
-    request: 11
-    tag: TIMER1_CH1
+    request: 47
+    tag: TIMER8_CH1
   DSHOT_CH2:
     dma: DMA1_STREAM1
-    request: 12
-    tag: TIMER1_CH2
+    request: 48
+    tag: TIMER8_CH2
   DSHOT_CH3:
     dma: DMA1_STREAM2
-    request: 13
-    tag: TIMER1_CH3
+    request: 49
+    tag: TIMER8_CH3
   RGB:
     dma: DMA1_STREAM3
     request: 18
