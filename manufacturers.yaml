@@ -134,6 +134,9 @@ FRAC:
 FLHB:
   name: Flashhobby
   url: https://www.flashhobby.com/
+SKZO:
+  name: SkyZone
+  url: http://www.skyzonehobbies.com/
 EMAX:
   name: EMAX
   
